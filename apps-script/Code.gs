@@ -8,7 +8,7 @@ function doPost(e) {
   var p = {};
   try { p = JSON.parse(e.postData.contents); } catch (err) { p = e.parameter || {}; }
   var skip = { _subject: 1, _template: 1, _captcha: 1, _honey: 1 };
-  var html = '<h2>지붕 태양광 무료 진단 신청</h2><table border="0" cellpadding="6">';
+  var html = '<h2>지붕·대지 태양광 무료 진단 신청</h2><table border="0" cellpadding="6">';
   for (var k in p) {
     if (skip[k]) continue;
     var v = String(p[k]).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -17,7 +17,7 @@ function doPost(e) {
   html += '</table><p style="color:#667">KS에너지 랜딩페이지 접수</p>';
   MailApp.sendEmail({
     to: 'osung02012@gmail.com',
-    subject: '[KS에너지] 지붕 태양광 무료 진단 신청',
+    subject: '[KS에너지] 지붕·대지 태양광 무료 진단 신청',
     htmlBody: html,
     name: 'KS에너지 랜딩페이지'
   });

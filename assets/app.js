@@ -56,8 +56,8 @@
   var submitLabel = submitBtn ? submitBtn.querySelector(".btn-label") : null;
   var MESSAGES = {
     company: "회사·공장명을 입력해 주세요.",
-    address: "공장 소재지를 입력해 주세요.",
-    area: "지붕 면적을 선택해 주세요.",
+    address: "설치 대상지(소재지)를 입력해 주세요.",
+    area: "대상 면적을 선택해 주세요.",
     name: "담당자 성함을 입력해 주세요.",
     phone: "연락처를 입력해 주세요.",
     consent: "개인정보 수집·이용에 동의해 주세요."
@@ -191,13 +191,13 @@
   function showFail() {
     var mailBody =
       "회사명: \n" +
-      "공장 주소: \n" +
-      "지붕 면적: \n" +
+      "설치 대상지: \n" +
+      "대상 면적: \n" +
       "담당자: \n" +
       "연락처: \n";
     var mailto =
       "mailto:osung02012@gmail.com" +
-      "?subject=" + encodeURIComponent("[KS에너지] 지붕 태양광 무료 진단 신청") +
+      "?subject=" + encodeURIComponent("[KS에너지] 지붕·대지 태양광 무료 진단 신청") +
       "&body=" + encodeURIComponent(mailBody);
     setStatus(
       "error",
