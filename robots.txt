@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ks-energy-solar.vercel.app/sitemap.xml

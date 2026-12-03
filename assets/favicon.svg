@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KS에너지">
+  <rect width="64" height="64" rx="14" fill="#071523"/>
+  <g stroke="#F5A623" stroke-width="3.4" stroke-linecap="round">
+    <path d="M32 11v6"/>
+    <path d="M32 47v6"/>
+    <path d="M11 32h6"/>
+    <path d="M47 32h6"/>
+    <path d="M17.1 17.1l4.3 4.3"/>
+    <path d="M42.6 42.6l4.3 4.3"/>
+    <path d="M46.9 17.1l-4.3 4.3"/>
+    <path d="M21.4 42.6l-4.3 4.3"/>
+  </g>
+  <circle cx="32" cy="32" r="10.5" fill="#F5A623"/>
+</svg>
