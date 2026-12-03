@@ -24,7 +24,8 @@ KS에너지의 B2B 지붕 태양광 임대 사업 소개 및 무료 진단 접�
 
 - 엔드포인트: `index.html`의 `form action` 값 (`https://script.google.com/macros/s/.../exec`)
 - 스크립트: 구글 드라이브의 "KS에너지 무료 진단 접수" Apps Script 프로젝트
-  (`doPost`가 JSON을 받아 `MailApp.sendEmail`로 전송, `doGet`은 상태 확인용)
+  (`doPost`가 JSON/폼 데이터를 받아 `MailApp.sendEmail`로 전송, `doGet`은 상태 확인용)
+- 백업 사본: `apps-script/Code.gs` (수정 시 편집기에 붙여넣고 새 버전으로 재배포)
 - 수신 이메일을 바꾸려면 스크립트의 `to` 값과 랜딩페이지의 mailto 주소를 함께 수정하고 새 버전으로 재배포합니다.
 - 스크립트 응답을 읽지 못하는 환경에서는 같은 내용을 한 번 더 전송하고, 그마저 실패하면 화면에 메일 링크를 보여 줍니다.
 
