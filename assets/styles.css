@@ -181,7 +181,8 @@ a { color: inherit; }
   background: linear-gradient(180deg, rgba(5, 15, 26, 0), rgba(5, 15, 26, .55));
   pointer-events: none;
 }
-.hero-inner { position: relative; z-index: 1; max-width: 760px; }
+.hero-inner { position: relative; z-index: 1; }
+.hero-inner h1, .hero-inner .hero-lead, .hero-inner .hero-actions { max-width: 760px; }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
