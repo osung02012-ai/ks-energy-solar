@@ -125,6 +125,24 @@
     if (el && el.id && MESSAGES[el.id]) markInvalid(el, false);
   });
 
+  var pending = false;
+  var fallbackTimer = 0;
+  var sinkName = "ks-form-sink";
+  var sink = document.createElement("iframe");
+  sink.name = sinkName;
+  sink.title = "접수 전송";
+  sink.setAttribute("aria-hidden", "true");
+  sink.tabIndex = -1;
+  sink.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;border:0;opacity:0;";
+  document.body.appendChild(sink);
+  form.setAttribute("target", sinkName);
+  sink.addEventListener("load", function () {
+    if (!pending) return;
+    pending = false;
+    window.clearTimeout(fallbackTimer);
+    showSuccess();
+  });
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     setStatus("", "");
@@ -142,51 +160,20 @@
       return;
     }
 
-    var data = {};
-    new FormData(form).forEach(function (value, key) {
-      if (key !== "_honey") data[key] = value;
-    });
-    var body = JSON.stringify(data);
-    var endpoint = form.getAttribute("action");
-
     if (submitBtn) submitBtn.disabled = true;
     if (submitLabel) submitLabel.textContent = "접수 중…";
 
-    fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: body,
-      redirect: "follow"
-    })
-      .then(function (res) {
-        return res.json().catch(function () { return {}; });
-      })
-      .then(function (json) {
-        if (json && json.ok === true) {
-          showSuccess();
-          return;
-        }
-        throw new Error("submit_failed");
-      })
-      .catch(function () {
-        // 응답을 읽지 못하는 환경을 위해 같은 내용을 한 번 더 보낸다.
-        return fetch(endpoint, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: body
-        })
-          .then(function () {
-            showSuccess();
-          })
-          .catch(function () {
-            showFail();
-          });
-      })
-      .then(function () {
-        if (submitBtn) submitBtn.disabled = false;
-        if (submitLabel) submitLabel.textContent = "무료 진단 신청하기";
-      });
+    // 응답을 읽을 필요 없이 브라우저의 기본 폼 전송으로 보낸다.
+    pending = true;
+    window.clearTimeout(fallbackTimer);
+    fallbackTimer = window.setTimeout(function () {
+      if (pending) {
+        pending = false;
+        showFail();
+      }
+    }, 12000);
+
+    form.submit();
   });
 
   function showSuccess() {
