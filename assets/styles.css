@@ -646,6 +646,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 @media print {
-  .site-header, .form-card, .hero-actions, .nav-toggle { display: none !important; }
+  .site-header, .skip-link, .nav-toggle { display: none !important; }
   body { color: #000; }
+  .hero { min-height: 0; }
 }
